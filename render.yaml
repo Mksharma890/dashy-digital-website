@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: dashy-digital-agency
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NOTIFY_EMAIL
+        value: dashydigital20@gmail.com
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
